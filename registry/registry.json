@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "filiere-agroalimentari",
   "source_repo": "dataciviclab/filiere-agroalimentari",
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-12-03",
   "gcs": {
     "clean": "year",
     "prefix": "filiere-agroalimentari/"
@@ -114,7 +114,7 @@
         "eurostat_hicp_prezzi_consumo__mart_hicp_sintesi"
       ],
       "last_run": {
-        "at": "2026-11-24T23:34:55.147740+00:00",
+        "at": "2026-12-03T14:35:48.322895+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -184,7 +184,7 @@
         "eurostat_prezzi_agricoli__mart_copertura"
       ],
       "last_run": {
-        "at": "2026-11-24T23:34:59.672308+00:00",
+        "at": "2026-12-03T14:35:51.652604+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -289,7 +289,7 @@
         "eurostat_sbs_food_retail__mart_retail_alimentare_dettaglio"
       ],
       "last_run": {
-        "at": "2026-11-24T23:35:02.846220+00:00",
+        "at": "2026-12-03T14:35:53.943352+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -313,12 +313,75 @@
         "start": 2008,
         "end": 2024
       },
+      "columns": [
+        {
+          "name": "anno",
+          "type": "INTEGER",
+          "role": "dimension",
+          "semantic_type": "year"
+        },
+        {
+          "name": "stadio",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "va_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "costo_lavoro_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "ore",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "imprese",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "quota_lavoro_pct",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "va_per_ora_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "fonte",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "metodo",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "definizione_costo_lavoro",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR",
+          "role": "dimension"
+        }
+      ],
       "mart_refs": [
         "filiere_valore_aggiunto__mart_filiere_stadi",
         "filiere_valore_aggiunto__mart_filiere_dettaglio"
       ],
       "last_run": {
-        "at": "2026-11-24T23:38:16.084278+00:00",
+        "at": "2026-12-03T14:38:05.507516+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -429,7 +492,7 @@
         "istat_nic_prezzi_consumo__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-11-24T23:35:04.924767+00:00",
+        "at": "2026-12-03T14:35:55.582698+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -454,7 +517,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 4290
+        "2026": 4455
       },
       "columns": [
         {
@@ -505,7 +568,7 @@
         "istat_prezzi_agricoli__mart_ragione_scambio"
       ],
       "last_run": {
-        "at": "2026-11-24T23:35:23.470865+00:00",
+        "at": "2026-12-03T14:35:58.965680+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -643,7 +706,7 @@
         "rica_area_redditi__mart_aiuti"
       ],
       "last_run": {
-        "at": "2026-11-24T23:35:43.985072+00:00",
+        "at": "2026-12-03T14:36:07.452293+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -828,5 +891,8 @@
     }
   ],
   "checks": [],
-  "codelists": []
+  "codelists": [
+    "prod_ani",
+    "prod_veg"
+  ]
 }

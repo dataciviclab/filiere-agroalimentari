@@ -5,7 +5,7 @@ on:
     types: [closed]
     paths:
       - "datasets/**"
-      - "support/**"
+      - "compose/**"
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch: {}

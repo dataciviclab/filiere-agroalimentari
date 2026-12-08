@@ -24,7 +24,8 @@ Catalogo dei dataset e dei mart del repo. Il registry pubblico è
   `indice`; `mart_ragione_scambio` ha `indice_output`, `indice_input`,
   `ragione_scambio`.
 - **Eurostat prezzi agricoli**: `prodotto_codice`, `prodotto`, `unita_base`,
-  `valore_eur_per_unita`; `mart_copertura` ha `primo_anno`, `ultimo_anno`,
+  `valore_eur_per_unita`; `unita_base` è `€/kg`, `€/kg peso vivo` (carne),
+  `€/litro` o `€/pezzo`; `mart_copertura` ha `primo_anno`, `ultimo_anno`,
   `n_mancanti`.
 - **RICA**: `tipo_dati`, `stratificazione` (`anno`/`ote`/`ude`/`terr`),
   `comparto_codice`, `indicatore_codice`, `valore`; `mart_aiuti` ha

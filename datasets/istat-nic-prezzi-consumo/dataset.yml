@@ -99,9 +99,12 @@ mart:
       sql: "sql/mart_prezzi_consumo.sql"
     - name: "mart_sintesi"
       sql: "sql/mart_sintesi.sql"
+    - name: "mart_consumo_anno"
+      sql: "sql/mart_consumo_anno.sql"
   required_tables:
     - "mart_prezzi_consumo"
     - "mart_sintesi"
+    - "mart_consumo_anno"
   validate:
     table_rules:
       mart_prezzi_consumo:
@@ -112,6 +115,12 @@ mart:
         required_columns: [base_anno, codice, categoria, ultimo_anno, ultimo_mese, ultimo_indice, variazione_anno_prec_pct, n_mesi]
         primary_key: [base_anno, codice]
         min_rows: 12
+      mart_consumo_anno:
+        required_columns: [base_anno, codice, categoria, anno, indice_medio, n_mesi]
+        primary_key: [base_anno, codice, anno]
+        # Base 2015: 2016-2025 (10 anni x 6 categorie). La base 2025 non ha
+        # ancora anni completi e resta fuori.
+        min_rows: 55
 
 validation:
   fail_on_error: true

@@ -77,9 +77,12 @@ mart:
       sql: "sql/mart_hicp_prezzi.sql"
     - name: "mart_hicp_sintesi"
       sql: "sql/mart_hicp_sintesi.sql"
+    - name: "mart_hicp_anno"
+      sql: "sql/mart_hicp_anno.sql"
   required_tables:
     - "mart_hicp_prezzi"
     - "mart_hicp_sintesi"
+    - "mart_hicp_anno"
   validate:
     table_rules:
       mart_hicp_prezzi:
@@ -90,6 +93,11 @@ mart:
         required_columns: [codice, categoria, ultimo_anno, ultimo_mese, ultimo_indice, variazione_anno_prec_pct, n_mesi]
         primary_key: [codice]
         min_rows: 6
+      mart_hicp_anno:
+        required_columns: [base_anno, codice, categoria, anno, indice_medio, n_mesi]
+        primary_key: [base_anno, codice, anno]
+        # 2016-2025 completi: 10 anni x 6 categorie.
+        min_rows: 55
 
 validation:
   fail_on_error: true

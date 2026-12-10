@@ -10,6 +10,9 @@
   `categoria_label_raw` inglese resta come traccia.
 - **Ragione di scambio**: `TOTAGRICOUT / INPUTAL * 100`. È un rapporto tra indici,
   non un margine di profitto.
+- **Mart annuali per l'Explorer**: `mart_prezzi_anno` e
+  `mart_ragione_scambio_anno` sono medie annue, calcolate solo su anni completi
+  (12 mesi). Il 2026 parziale resta fuori.
 
 ## Limiti
 

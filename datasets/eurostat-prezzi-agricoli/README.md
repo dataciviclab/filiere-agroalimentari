@@ -16,10 +16,14 @@ Italia, euro, 2000-2024.
 
 ## Perimetro
 
-Tutti i prodotti dei due dataset nel clean; il mart `mart_prezzi_prodotti`
-seleziona 18 prodotti delle filiere cereali, ortofrutta, olio, latte, uova e vino.
+Il clean contiene tutti i prodotti che Eurostat restituisce per l'Italia:
+23 serie, 16 vegetali e 7 animali. Il mart `mart_prezzi_prodotti` ne pubblica
+tutte e 23 su 8 filiere: cereali, legumi, ortofrutta, frutta secca, olio,
+latte, uova e carne. Vino, olive, pere, pesche, pomodori in serra e latte
+3,7% non hanno dati italiani in EUR e restano fuori.
+
 Unità originali: EUR per 100 kg / 100 litri / 100 pezzi. Il mart normalizza a
-€/kg, €/litro, €/pezzo.
+€/kg, €/litro, €/pezzo; per la carne l'unità è `€/kg peso vivo`.
 
 ## Output
 

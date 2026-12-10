@@ -17,10 +17,10 @@ consumo e valore aggiunto per stadio.
 
 | Dataset | Fonte | Cosa contiene | Righe clean | Periodo |
 |---|---|---|---:|---|
-| `istat-prezzi-agricoli` | ISTAT | Indici mensili prezzi venduti/acquistati, 55 serie | 4.290 | 2020-2026 |
+| `istat-prezzi-agricoli` | ISTAT | Indici mensili prezzi venduti/acquistati, 55 serie | 4.455 | 2020-2026 |
 | `eurostat-prezzi-agricoli` | Eurostat | Prezzi assoluti annuali alla produzione, 23 prodotti | 554 | 2000-2024 |
 | `rica-area-redditi` | CREA-PB | Redditi, VA, costi e aiuti per OTE/dimensione/regione | 9.673 | 2008-2024 |
-| `istat-nic-prezzi-consumo` | ISTAT/DBnomics | NIC mensile, 6 categorie, basi 2015/2025 | 762 | 2016-2026 |
+| `istat-nic-prezzi-consumo` | ISTAT/DBnomics | NIC mensile, 6 categorie, basi 2015/2025 | 780 | 2016-2026 |
 | `eurostat-hicp-prezzi-consumo` | Eurostat | HICP mensile, 6 categorie | 720 | 2016-2025 |
 | `eurostat-sbs-food-retail` | Eurostat SBS | VA, lavoro, ore e imprese del retail alimentare (8 NACE) | 135 | 2008-2024 |
 | `compose/filiere-valore-aggiunto` | RICA + SBS + Eurostat SBS | VA per stadio: agricoltura, trasformazione, retail alimentare | 404 mart | 2008-2024 |

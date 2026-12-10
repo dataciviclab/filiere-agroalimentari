@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "filiere-agroalimentari",
   "source_repo": "dataciviclab/filiere-agroalimentari",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-10",
   "gcs": {
     "clean": "year",
     "prefix": "filiere-agroalimentari/"
@@ -184,7 +184,7 @@
         "eurostat_prezzi_agricoli__mart_copertura"
       ],
       "last_run": {
-        "at": "2026-12-03T14:35:51.652604+00:00",
+        "at": "2026-12-10T08:56:26.897322+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }

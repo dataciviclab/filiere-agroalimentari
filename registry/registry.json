@@ -111,10 +111,11 @@
       ],
       "mart_refs": [
         "eurostat_hicp_prezzi_consumo__mart_hicp_prezzi",
-        "eurostat_hicp_prezzi_consumo__mart_hicp_sintesi"
+        "eurostat_hicp_prezzi_consumo__mart_hicp_sintesi",
+        "eurostat_hicp_prezzi_consumo__mart_hicp_anno"
       ],
       "last_run": {
-        "at": "2026-12-03T14:35:48.322895+00:00",
+        "at": "2026-12-10T09:30:34.298194+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -489,10 +490,11 @@
       ],
       "mart_refs": [
         "istat_nic_prezzi_consumo__mart_prezzi_consumo",
-        "istat_nic_prezzi_consumo__mart_sintesi"
+        "istat_nic_prezzi_consumo__mart_sintesi",
+        "istat_nic_prezzi_consumo__mart_consumo_anno"
       ],
       "last_run": {
-        "at": "2026-12-03T14:35:55.582698+00:00",
+        "at": "2026-12-10T09:30:36.535452+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -565,10 +567,12 @@
       ],
       "mart_refs": [
         "istat_prezzi_agricoli__mart_prezzi_mensili",
-        "istat_prezzi_agricoli__mart_ragione_scambio"
+        "istat_prezzi_agricoli__mart_ragione_scambio",
+        "istat_prezzi_agricoli__mart_prezzi_anno",
+        "istat_prezzi_agricoli__mart_ragione_scambio_anno"
       ],
       "last_run": {
-        "at": "2026-12-03T14:35:58.965680+00:00",
+        "at": "2026-12-10T09:30:39.378358+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -714,6 +718,18 @@
   ],
   "marts": [
     {
+      "slug": "eurostat_hicp_prezzi_consumo__mart_hicp_anno",
+      "dataset": "eurostat_hicp_prezzi_consumo",
+      "table": "mart_hicp_anno",
+      "layout": "year",
+      "year": 2025,
+      "primary_key": [
+        "base_anno",
+        "codice",
+        "anno"
+      ]
+    },
+    {
       "slug": "eurostat_hicp_prezzi_consumo__mart_hicp_prezzi",
       "dataset": "eurostat_hicp_prezzi_consumo",
       "table": "mart_hicp_prezzi",
@@ -803,6 +819,18 @@
       ]
     },
     {
+      "slug": "istat_nic_prezzi_consumo__mart_consumo_anno",
+      "dataset": "istat_nic_prezzi_consumo",
+      "table": "mart_consumo_anno",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "base_anno",
+        "codice",
+        "anno"
+      ]
+    },
+    {
       "slug": "istat_nic_prezzi_consumo__mart_prezzi_consumo",
       "dataset": "istat_nic_prezzi_consumo",
       "table": "mart_prezzi_consumo",
@@ -827,6 +855,18 @@
       ]
     },
     {
+      "slug": "istat_prezzi_agricoli__mart_prezzi_anno",
+      "dataset": "istat_prezzi_agricoli",
+      "table": "mart_prezzi_anno",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "tipo",
+        "categoria_codice"
+      ]
+    },
+    {
       "slug": "istat_prezzi_agricoli__mart_prezzi_mensili",
       "dataset": "istat_prezzi_agricoli",
       "table": "mart_prezzi_mensili",
@@ -848,6 +888,16 @@
       "primary_key": [
         "anno",
         "mese"
+      ]
+    },
+    {
+      "slug": "istat_prezzi_agricoli__mart_ragione_scambio_anno",
+      "dataset": "istat_prezzi_agricoli",
+      "table": "mart_ragione_scambio_anno",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno"
       ]
     },
     {

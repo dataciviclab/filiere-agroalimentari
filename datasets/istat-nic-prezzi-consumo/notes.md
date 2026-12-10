@@ -29,6 +29,8 @@
 - `qualita='mirror'`: dato ISTAT, accesso via DBnomics.
 - `metodo_calcolo='index'`: numero indice, non prezzo.
 - La base 2025 ha pochi mesi: la YoY è NULL finché non ci sono 12 mesi.
+- **Mart annuale**: `mart_consumo_anno` è la media annua per base e categoria,
+  solo su anni completi. La base 2025 non ha ancora un anno chiuso e resta fuori.
 
 ## Licenza
 

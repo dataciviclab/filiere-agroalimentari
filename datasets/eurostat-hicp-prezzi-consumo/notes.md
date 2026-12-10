@@ -30,6 +30,8 @@ Pesca (`CP0113`) esclusa: non ha un corrispettivo nel perimetro agricolo RICA.
 - `qualita='harmonized'`: indice ufficiale Eurostat.
 - `metodo_calcolo='index'`: numero indice, non prezzo.
 - La copertura 2026 dipende dall'aggiornamento Eurostat; oggi si ferma a 2025-12.
+- **Mart annuale**: `mart_hicp_anno` è la media annua per categoria, solo su anni
+  completi (2016-2025).
 
 ## Licenza
 

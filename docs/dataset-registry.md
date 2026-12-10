@@ -5,11 +5,11 @@ Catalogo dei dataset e dei mart del repo. Il registry pubblico è
 
 | Slug | Fonte | Periodo | Granularità | Mart |
 |---|---|---|---|---|
-| `istat-prezzi-agricoli` | ISTAT | 2020-2026 | mese × gruppo/input | `mart_prezzi_mensili`, `mart_ragione_scambio` |
+| `istat-prezzi-agricoli` | ISTAT | 2020-2026 | mese × gruppo/input | `mart_prezzi_mensili`, `mart_ragione_scambio`, `mart_prezzi_anno`, `mart_ragione_scambio_anno` |
 | `eurostat-prezzi-agricoli` | Eurostat | 2000-2024 | anno × prodotto | `mart_prezzi_prodotti`, `mart_copertura` |
 | `rica-area-redditi` | CREA RICA | 2008-2024 | anno × OTE/dimensione/regione | `mart_redditi_anni`, `mart_redditi_comparti`, `mart_aiuti` |
-| `istat-nic-prezzi-consumo` | ISTAT/DBnomics | 2016-2026 | mese × ECOICOP | `mart_prezzi_consumo`, `mart_sintesi` |
-| `eurostat-hicp-prezzi-consumo` | Eurostat | 2016-2025 | mese × COICOP | `mart_hicp_prezzi`, `mart_hicp_sintesi` |
+| `istat-nic-prezzi-consumo` | ISTAT/DBnomics | 2016-2026 | mese × ECOICOP | `mart_prezzi_consumo`, `mart_sintesi`, `mart_consumo_anno` |
+| `eurostat-hicp-prezzi-consumo` | Eurostat | 2016-2025 | mese × COICOP | `mart_hicp_prezzi`, `mart_hicp_sintesi`, `mart_hicp_anno` |
 | `eurostat-sbs-food-retail` | Eurostat SBS | 2008-2024 | anno × NACE food retail | `mart_retail_alimentare`, `mart_retail_alimentare_dettaglio` |
 
 ### Compose
@@ -22,7 +22,10 @@ Catalogo dei dataset e dei mart del repo. Il registry pubblico è
 
 - **ISTAT prezzi agricoli**: `tipo` (venduto/acquistato), `categoria_codice`,
   `indice`; `mart_ragione_scambio` ha `indice_output`, `indice_input`,
-  `ragione_scambio`.
+  `ragione_scambio`. I mart annuali aggiungono `indice_medio`/`ragione_scambio`,
+  `n_mesi` e `variazione_anno_prec_pct` (il mensile la chiama
+  `ragione_scambio_var_anno_pct`); in `mart_ragione_scambio_anno` la ragione è
+  la media dei rapporti mensili, non il rapporto delle medie.
 - **Eurostat prezzi agricoli**: `prodotto_codice`, `prodotto`, `unita_base`,
   `valore_eur_per_unita`; `unita_base` è `€/kg`, `€/kg peso vivo` (carne),
   `€/litro` o `€/pezzo`; `mart_copertura` ha `primo_anno`, `ultimo_anno`,
@@ -31,7 +34,9 @@ Catalogo dei dataset e dei mart del repo. Il registry pubblico è
   `comparto_codice`, `indicatore_codice`, `valore`; `mart_aiuti` ha
   `ap1_eur`, `ap2_eur`, `rn_eur`, `incidenza_aiuti_rn_pct`.
 - **NIC/HICP**: `base_anno`, `codice`, `categoria`, `indice`; i mart aggiungono
-  `variazione_anno_prec_pct` e `variazione_mese_prec_pct`.
+  `variazione_anno_prec_pct` e `variazione_mese_prec_pct`; i mart annuali
+  (`mart_consumo_anno`, `mart_hicp_anno`) hanno `indice_medio`, `n_mesi` e
+  `variazione_anno_prec_pct`.
 - **Eurostat SBS food retail**: `anno`, `nace_codice`, `nace`, `va_eur`,
   `costo_lavoro_eur`, `ore`, `imprese`, `quota_lavoro_pct`, `va_per_ora_eur`,
   `definizione_costo_lavoro`; il mart aggregato aggiunge `nace_coperti` e

@@ -15,6 +15,10 @@
 - **Prodotti assenti dalla fonte**: vino da tavola e di qualità, uva da vino,
   olive da tavola e da olio, pere, pesche, pomodori in serra e latte bovino
   3,7% non hanno dati Eurostat per l'Italia in EUR: non entrano nel mart.
+- **Nuove serie Eurostat**: il mart pubblica solo i codici presenti nella mappa.
+  Se la fonte aggiunge serie, `mart_copertura` le mostra ma il mart non le
+  include finché la mappa non viene aggiornata: la validazione non fallisce
+  sulle aggiunte, solo sulle rimozioni (`min_rows`).
 - **Unità**: la carne è quotata per 100 kg di **peso vivo**, quindi `unita_base`
   è `€/kg peso vivo`; non è un prezzo di carcassa e non va confrontato con i
   prezzi al dettaglio.

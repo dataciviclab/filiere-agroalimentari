@@ -1,6 +1,12 @@
 -- Ragione di scambio output/input, media annua dei valori mensili.
 -- Stessa formula di mart_ragione_scambio.sql: se la formula cambia là, va
--- aggiornata anche qui. Solo anni completi (12 mesi).
+-- aggiornata anche qui. Solo anni completi (12 mesi) e solo mesi con entrambi
+-- gli indici.
+--
+-- Nota: indice_output e indice_input sono medie degli indici, mentre
+-- ragione_scambio è la media dei rapporti mensili. Il rapporto delle due medie
+-- non coincide esattamente con ragione_scambio: sono due annualizzazioni
+-- diverse, entrambe esplicite qui.
 
 WITH base AS (
     SELECT
@@ -21,6 +27,7 @@ mensile AS (
         indice_input,
         indice_output / NULLIF(indice_input, 0) * 100 AS ragione_scambio
     FROM base
+    WHERE indice_output IS NOT NULL AND indice_input IS NOT NULL
 ),
 
 annuale AS (
@@ -29,10 +36,10 @@ annuale AS (
         AVG(indice_output) AS indice_output,
         AVG(indice_input) AS indice_input,
         AVG(ragione_scambio) AS ragione_scambio,
-        COUNT(*) AS n_mesi
+        COUNT(DISTINCT mese) AS n_mesi
     FROM mensile
     GROUP BY anno
-    HAVING COUNT(*) = 12
+    HAVING COUNT(DISTINCT mese) = 12
 )
 
 SELECT
@@ -44,6 +51,6 @@ SELECT
     ROUND(
         (ragione_scambio / NULLIF(LAG(ragione_scambio) OVER (ORDER BY anno), 0) - 1) * 100,
         2
-    ) AS ragione_scambio_var_anno_pct
+    ) AS variazione_anno_prec_pct
 FROM annuale
 ORDER BY anno

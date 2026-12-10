@@ -5,6 +5,7 @@
 WITH mensile AS (
     SELECT
         anno,
+        mese,
         tipo,
         categoria_codice,
         categoria,
@@ -20,10 +21,10 @@ annuale AS (
         categoria_codice,
         categoria,
         ROUND(AVG(indice), 2) AS indice_medio,
-        COUNT(*) AS n_mesi
+        COUNT(DISTINCT mese) AS n_mesi
     FROM mensile
     GROUP BY anno, tipo, categoria_codice, categoria
-    HAVING COUNT(*) = 12
+    HAVING COUNT(DISTINCT mese) = 12
 )
 
 SELECT

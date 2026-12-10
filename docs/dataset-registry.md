@@ -23,7 +23,9 @@ Catalogo dei dataset e dei mart del repo. Il registry pubblico è
 - **ISTAT prezzi agricoli**: `tipo` (venduto/acquistato), `categoria_codice`,
   `indice`; `mart_ragione_scambio` ha `indice_output`, `indice_input`,
   `ragione_scambio`. I mart annuali aggiungono `indice_medio`/`ragione_scambio`,
-  `n_mesi` e `variazione_anno_prec_pct`.
+  `n_mesi` e `variazione_anno_prec_pct` (il mensile la chiama
+  `ragione_scambio_var_anno_pct`); in `mart_ragione_scambio_anno` la ragione è
+  la media dei rapporti mensili, non il rapporto delle medie.
 - **Eurostat prezzi agricoli**: `prodotto_codice`, `prodotto`, `unita_base`,
   `valore_eur_per_unita`; `unita_base` è `€/kg`, `€/kg peso vivo` (carne),
   `€/litro` o `€/pezzo`; `mart_copertura` ha `primo_anno`, `ultimo_anno`,

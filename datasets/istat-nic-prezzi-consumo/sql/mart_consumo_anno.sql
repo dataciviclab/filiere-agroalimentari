@@ -9,11 +9,11 @@ WITH annuale AS (
         categoria,
         anno,
         ROUND(AVG(indice), 2) AS indice_medio,
-        COUNT(*) AS n_mesi
+        COUNT(DISTINCT mese) AS n_mesi
     FROM clean_input
     WHERE indice IS NOT NULL
     GROUP BY base_anno, codice, categoria, anno
-    HAVING COUNT(*) = 12
+    HAVING COUNT(DISTINCT mese) = 12
 )
 
 SELECT

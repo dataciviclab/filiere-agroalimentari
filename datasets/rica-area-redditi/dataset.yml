@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "rica_area_report_c"
       type: "script"
+      purpose: api_harvest
+      reason: "Export Excel BIFF AREA RICA (report_create.php): 53 query per anni/OTE/dimensione/territorio e parsing xlrd"
       args:
         command: "python3 extract.py raw.csv {year}"
         output: "raw.csv"

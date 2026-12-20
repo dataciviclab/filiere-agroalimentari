@@ -7,7 +7,8 @@ Il file Excel è un BIFF con header multi-riga; xlrd lo legge con
 ignore_workbook_corruption=True.
 
 Output: raw.csv con una riga per (tipo_dati, stratificazione, anno, territorio,
-comparto, indicatore). I workbook originali restano in data/rica/ per audit.
+comparto, indicatore). I workbook vengono processati in memoria; nessun file
+di audit persistito fuori dall'output dichiarato.
 
 Uso (toolkit raw source):
     python3 extract.py raw.csv
@@ -16,19 +17,19 @@ Uso (toolkit raw source):
 from __future__ import annotations
 
 import csv
+import hashlib
 import math
 import sys
-import time
 import urllib.parse
-import urllib.request
 from datetime import date
 from pathlib import Path
 
 import xlrd
+from lab_connectors.http import HttpClient
+from toolkit.core.script_manifest import write_script_manifest
 
 BASE_URL = "https://arearica.crea.gov.it/report_create.php"
 USER_AGENT = "DataCivicLab/1.0 (+https://dataciviclab.org)"
-DATA_DIR = Path("data/rica")
 OUTPUT = Path(sys.argv[1] if len(sys.argv) > 1 else "raw.csv")
 REPORT_YEAR = int(sys.argv[2]) if len(sys.argv) > 2 else 2024
 
@@ -130,23 +131,18 @@ FIELDNAMES = [
 ]
 
 
-def _download(params: dict[str, str]) -> tuple[bytes, str]:
+def _download(client: HttpClient, params: dict[str, str]) -> tuple[bytes, str]:
     query = urllib.parse.urlencode({"report": "c", "type": "excel", **params})
     url = f"{BASE_URL}?{query}"
-    last_err: Exception | None = None
-    for attempt in range(1, 4):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=90) as response:
-                content = response.read()
-            if not content.startswith(b"\xd0\xcf\x11\xe0"):
-                raise ValueError(f"Risposta non Excel (primi byte: {content[:8]!r})")
-            return content, url
-        except Exception as exc:  # noqa: BLE001 - retry esplicito
-            last_err = exc
-            if attempt < 3:
-                time.sleep(attempt * 2)
-    raise RuntimeError(f"Download fallito per {url}: {last_err}")
+    result = client.get(url)
+    if result.response is None:
+        raise RuntimeError(f"Download fallito per {url}: {result.err}")
+    if result.response.status_code != 200:
+        raise RuntimeError(f"Download fallito per {url}: HTTP {result.response.status_code}")
+    content = result.response.content
+    if not content.startswith(b"\xd0\xcf\x11\xe0"):
+        raise ValueError(f"Risposta non Excel (primi byte: {content[:8]!r})")
+    return content, url
 
 
 def _text(value: object) -> str:
@@ -283,13 +279,17 @@ def _parse_sheet(
 
 
 def main() -> int:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
     all_rows: list[dict[str, object]] = []
+    manifest_inputs: list[dict[str, object]] = []
+    client = HttpClient(
+        timeout=90,
+        max_retries=3,
+        user_agent=USER_AGENT,
+        use_session=True,
+    )
 
     for tipo_dati, stratificazione, query_year, params in QUERIES:
-        content, url = _download(params)
-        suffix = f"{tipo_dati}_{stratificazione}_{query_year or 'all'}.xls"
-        (DATA_DIR / suffix).write_bytes(content)
+        content, url = _download(client, params)
         rows = _parse_sheet(
             content,
             tipo_dati=tipo_dati,
@@ -297,6 +297,14 @@ def main() -> int:
             query_year=query_year,
             report_year=REPORT_YEAR,
             url=url,
+        )
+        manifest_inputs.append(
+            {
+                "url": url,
+                "bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "rows": len(rows),
+            }
         )
         print(f"{tipo_dati}/{stratificazione}: {len(rows)} righe", file=sys.stderr)
         all_rows.extend(rows)
@@ -311,6 +319,17 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(all_rows)
 
+    write_script_manifest(
+        inputs=manifest_inputs,
+        output_rows=len(all_rows),
+        transformations=[
+            {
+                "op": "format_parse",
+                "detail": "Excel BIFF multi-riga AREA RICA normalizzato in CSV long",
+            }
+        ],
+        source_files=["extract.py"],
+    )
     print(f"Scritto {OUTPUT} ({len(all_rows)} righe)", file=sys.stderr)
     return 0
 

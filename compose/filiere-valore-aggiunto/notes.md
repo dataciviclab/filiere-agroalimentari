@@ -25,9 +25,10 @@
 ## Perché external
 
 Solo la trasformazione SBS è già pubblicata su GCS dalla pipeline di
-`dataset-incubator`; non la duplichiamo nel repo. Il retail alimentare è locale
-perché oggi il plugin ESTAT non copre ancora i due flow SBS; quando il toolkit
-lo supporterà, si potrà migrare a `type: sdmx`. Se il path SBS cambia,
+`dataset-incubator`; non la duplichiamo nel repo. Il retail alimentare
+(`eurostat-sbs-food-retail`) resta locale, ma dal 2026-12-20 è un dataset
+nativo con due source `type: sdmx` (profilo ESTAT: `sbs_na_dt_r2` 2008-2020 e
+`sbs_ovw_act` 2021-2024), non più uno script. Se il path SBS cambia,
 aggiornare l'URI e rifare `make check`.
 
 ## Limiti

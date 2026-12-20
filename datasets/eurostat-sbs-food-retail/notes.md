@@ -9,21 +9,19 @@
 
 Entrambi i dataflow sono Eurostat SBS, `geo=IT`, NACE food retail core.
 
-## Perché uno script e non `type: sdmx` (per ora)
+## Migrazione a `type: sdmx` (2026-12-20)
 
-Il plugin `sdmx` con profilo ESTAT è la strada giusta in principio: normalizza
-il TSV Eurostat in long. Oggi però non copre questi due flow:
+Lo script `extract.py` è stato rimosso: il dataset usa due source `type: sdmx`
+con profilo `ESTAT`, uno per flow (`sbs_na_dt_r2`, `sbs_ovw_act`), filtro
+`geo=IT`, NACE e indicatori dichiarati in `dataset.yml`. Il vecchio blocco
+(constraints non-JSON / ordine dimensioni) è stato risolto nel toolkit dai fix
+#524 e #533.
 
-- `sbs_na_dt_r2`: l'endpoint constraints restituisce un payload non-JSON; il
-  plugin abortisce invece di fallback a constraints vuoti.
-- `sbs_ovw_act`: constraints vuoti; la key viene costruita nell'ordine dei
-  filtri. Senza `freq` e con `geo` prima, il server risponde HTTP 400.
-
-Verificato live: con key completa `A.<nace>.<indicatore>.IT` entrambi i flow
-rispondono TSV, quindi lo script è un workaround, non una necessità assoluta.
-Quando il toolkit gestisce il fallback constraints e l'ordine delle dimensioni,
-si può migrare a due source `type: sdmx` + clean union. Fino ad allora
-`extract.py` usa l'API JSON-stat e rende esplicita la normalizzazione.
+Verificato in una copia pilota: il run completo passa (clean 135 righe,
+mart 152 righe) e clean + entrambe le tabelle mart sono identiche alla
+versione con script (`EXCEPT ALL` 0 in entrambe le direzioni, stessi tipi).
+La normalizzazione long → metriche resta in `sql/clean.sql` (pivot su
+`indic_sb`/`indic_sbs`).
 
 ## Perché lo splice 2020/2021
 

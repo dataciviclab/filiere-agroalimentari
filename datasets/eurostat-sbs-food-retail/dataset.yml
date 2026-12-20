@@ -15,14 +15,56 @@ dataset:
 raw:
   output_policy: overwrite
   sources:
-    - name: "eurostat_sbs_food_retail"
-      type: "script"
-      args:
-        command: "python3 extract.py raw.csv"
-        output: "raw.csv"
+    - name: "sbs_na_dt_r2"
+      type: "sdmx"
       client:
         timeout: 300
+        retries: 2
+      args:
+        agency: "ESTAT"
+        flow: "sbs_na_dt_r2"
+        filters:
+          geo: "IT"
+          nace_r2:
+            - G4711
+            - G4721
+            - G4722
+            - G4723
+            - G4724
+            - G4725
+            - G4729
+            - G4781
+          indic_sb:
+            - V12150
+            - V13310
+            - V11110
+        filename: "sbs_na_dt_r2.csv"
       primary: true
+    - name: "sbs_ovw_act"
+      type: "sdmx"
+      client:
+        timeout: 300
+        retries: 2
+      args:
+        agency: "ESTAT"
+        flow: "sbs_ovw_act"
+        filters:
+          geo: "IT"
+          nace_r2:
+            - G4711
+            - G4721
+            - G4722
+            - G4723
+            - G4724
+            - G4725
+            - G4729
+            - G4781
+          indic_sbs:
+            - AV_MEUR
+            - EXPN_SAL_BEN_MEUR
+            - HW_NR
+            - ENT_NR
+        filename: "sbs_ovw_act.csv"
 
 clean:
   sql: "sql/clean.sql"

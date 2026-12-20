@@ -16,14 +16,22 @@ HTML/export, observation mode da definire). In questo candidate è usato come
   - `ote` + `universo` + `Anno={year}`
   - `ude` + `universo` + `Anno={year}`
   - `terr` + `universo` + `Anno={year}`
-- I workbook originali sono salvati in `data/rica/` (gitignored) per audit.
+- I workbook originali non vengono più persistiti in `data/rica/`: sono
+  processati in memoria per rispettare il contratto `script` (nessun file
+  fuori dall'output dichiarato). HTTP via `lab_connectors.http.HttpClient`
+  (retry/backoff/UA condivisi); il manifest di provenienza elenca URL, bytes,
+  sha256 e righe per ciascuna delle 53 query. Il retry su risposta HTTP 200
+  non-BIFF resta nel wrapper (fino a 3 tentativi), perché `HttpClient` ritenta
+  solo errori di rete/5xx/429.
 
 ## Quirk Excel
 
 L'export `type=excel` è un BIFF con header multi-riga e, con `xlrd` 2.x,
 richiede `ignore_workbook_corruption=True`. Il reader Excel del toolkit non
 imposta quel flag: per questo il candidate usa `type: script` e normalizza in
-CSV. Non è scraping di layout: è un adapter su un export ufficiale.
+CSV. Non è scraping di layout: è un adapter su un export ufficiale (eccezione
+dichiarata: parsing BIFF e mapping long nel raw, necessari perché il formato
+non è leggibile dal toolkit).
 
 ## Mapping
 

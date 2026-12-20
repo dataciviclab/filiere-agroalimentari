@@ -20,7 +20,9 @@ HTML/export, observation mode da definire). In questo candidate è usato come
   processati in memoria per rispettare il contratto `script` (nessun file
   fuori dall'output dichiarato). HTTP via `lab_connectors.http.HttpClient`
   (retry/backoff/UA condivisi); il manifest di provenienza elenca URL, bytes,
-  sha256 e righe per ciascuna delle 53 query.
+  sha256 e righe per ciascuna delle 53 query. Il retry su risposta HTTP 200
+  non-BIFF resta nel wrapper (fino a 3 tentativi), perché `HttpClient` ritenta
+  solo errori di rete/5xx/429.
 
 ## Quirk Excel
 

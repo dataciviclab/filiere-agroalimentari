@@ -20,6 +20,7 @@ import csv
 import hashlib
 import math
 import sys
+import time
 import urllib.parse
 from datetime import date
 from pathlib import Path
@@ -134,15 +135,20 @@ FIELDNAMES = [
 def _download(client: HttpClient, params: dict[str, str]) -> tuple[bytes, str]:
     query = urllib.parse.urlencode({"report": "c", "type": "excel", **params})
     url = f"{BASE_URL}?{query}"
-    result = client.get(url)
-    if result.response is None:
-        raise RuntimeError(f"Download fallito per {url}: {result.err}")
-    if result.response.status_code != 200:
-        raise RuntimeError(f"Download fallito per {url}: HTTP {result.response.status_code}")
-    content = result.response.content
-    if not content.startswith(b"\xd0\xcf\x11\xe0"):
-        raise ValueError(f"Risposta non Excel (primi byte: {content[:8]!r})")
-    return content, url
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        result = client.get(url)
+        if result.response is None:
+            raise RuntimeError(f"Download fallito per {url}: {result.err}")
+        if result.response.status_code != 200:
+            raise RuntimeError(f"Download fallito per {url}: HTTP {result.response.status_code}")
+        content = result.response.content
+        if content.startswith(b"\xd0\xcf\x11\xe0"):
+            return content, url
+        last_err = ValueError(f"Risposta non Excel (primi byte: {content[:8]!r})")
+        if attempt < 3:
+            time.sleep(attempt * 2)
+    raise RuntimeError(f"Download fallito per {url}: {last_err}")
 
 
 def _text(value: object) -> str:

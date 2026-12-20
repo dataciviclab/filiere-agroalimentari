@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "filiere-agroalimentari",
   "source_repo": "dataciviclab/filiere-agroalimentari",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-20",
   "gcs": {
     "clean": "year",
     "prefix": "filiere-agroalimentari/"
@@ -290,7 +290,7 @@
         "eurostat_sbs_food_retail__mart_retail_alimentare_dettaglio"
       ],
       "last_run": {
-        "at": "2026-12-03T14:35:53.943352+00:00",
+        "at": "2026-12-20T21:30:26.505831+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -710,7 +710,7 @@
         "rica_area_redditi__mart_aiuti"
       ],
       "last_run": {
-        "at": "2026-12-03T14:36:07.452293+00:00",
+        "at": "2026-12-20T21:30:29.183984+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }

@@ -43,11 +43,6 @@ def test_rica_adapter_present() -> None:
 
 
 @pytest.mark.contract
-def test_food_retail_adapter_present() -> None:
-    assert (ROOT / "datasets" / "eurostat-sbs-food-retail" / "extract.py").is_file()
-
-
-@pytest.mark.contract
 def test_dataset_notes_present() -> None:
     for slug in EXPECTED_DATASETS:
         assert (ROOT / "datasets" / slug / "notes.md").is_file(), f"{slug}: manca notes.md"

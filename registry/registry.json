@@ -194,7 +194,7 @@
       "slug": "eurostat_sbs_food_retail",
       "name": "Eurostat Sbs Food Retail",
       "description": "Retail alimentare italiano: valore aggiunto, costo del lavoro, ore e imprese per NACE 4711, 4721-4725, 4729 e 4781. Fonti Eurostat SBS (sbs_na_dt_r2 2008-2020; sbs_ovw_act 2021-2024).",
-      "source_id": "eurostat_sbs",
+      "source_id": "eurostat",
       "tags": [
         "economia",
         "agricoltura",

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "filiere-agroalimentari",
   "source_repo": "dataciviclab/filiere-agroalimentari",
-  "updated_at": "2026-12-20",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "filiere-agroalimentari/"
@@ -115,7 +115,7 @@
         "eurostat_hicp_prezzi_consumo__mart_hicp_anno"
       ],
       "last_run": {
-        "at": "2026-12-10T09:30:34.298194+00:00",
+        "at": "2027-01-01T14:00:38.386606+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -185,7 +185,7 @@
         "eurostat_prezzi_agricoli__mart_copertura"
       ],
       "last_run": {
-        "at": "2026-12-10T08:56:26.897322+00:00",
+        "at": "2027-01-01T14:00:42.578250+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -290,7 +290,7 @@
         "eurostat_sbs_food_retail__mart_retail_alimentare_dettaglio"
       ],
       "last_run": {
-        "at": "2026-12-20T21:30:26.505831+00:00",
+        "at": "2027-01-01T14:00:45.587388+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -382,7 +382,7 @@
         "filiere_valore_aggiunto__mart_filiere_dettaglio"
       ],
       "last_run": {
-        "at": "2026-12-03T14:38:05.507516+00:00",
+        "at": "2027-01-01T14:02:50.794043+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -494,7 +494,7 @@
         "istat_nic_prezzi_consumo__mart_consumo_anno"
       ],
       "last_run": {
-        "at": "2026-12-10T09:30:36.535452+00:00",
+        "at": "2027-01-01T14:00:49.291840+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -572,7 +572,7 @@
         "istat_prezzi_agricoli__mart_ragione_scambio_anno"
       ],
       "last_run": {
-        "at": "2026-12-10T09:30:39.378358+00:00",
+        "at": "2027-01-01T14:00:52.915185+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -710,7 +710,7 @@
         "rica_area_redditi__mart_aiuti"
       ],
       "last_run": {
-        "at": "2026-12-20T21:30:29.183984+00:00",
+        "at": "2027-01-01T14:01:04.101899+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
